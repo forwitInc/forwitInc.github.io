@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#294 Device that assembles on scroll</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236A57F2'/%3E%3C/svg%3E">
+<style>/* Lucian UX/UI Prompt theme tokens · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/
+   Every element reads its colors from these --ux-* tokens and uses the .ux base rules below. */
+:root{
+  color-scheme:light;
+  --ux-page:#F4F2EE;
+  --ux-surface:#FFFFFF;
+  --ux-surface-2:#F5F3EF;
+  --ux-surface-3:#EAE7E1;
+  --ux-ink:#16151B;
+  --ux-ink-2:#57535F;
+  --ux-ink-3:#8E8A97;
+  --ux-line:rgba(22,21,27,.09);
+  --ux-line-2:rgba(22,21,27,.17);
+  --ux-accent:#6A57F2;
+  --ux-accent-2:#2F8FE0;
+  --ux-accent-soft:rgba(106,87,242,.12);
+  --ux-accent-ink:#FFFFFF;
+  --ux-mint:#119C72;
+  --ux-warn:#D6731E;
+  --ux-danger:#D93A55;
+  --ux-glass:rgba(255,255,255,.58);
+  --ux-glass-line:rgba(255,255,255,.85);
+  --ux-shadow:rgba(40,30,80,.14);
+  --ux-shadow-strong:rgba(40,30,80,.3);
+  --ux-grad:linear-gradient(120deg,#7B61FF,#3D8BFF 55%,#1FB89A);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ux-page:#07080D;
+    --ux-surface:#13141C;
+    --ux-surface-2:#1A1B25;
+    --ux-surface-3:#252632;
+    --ux-ink:#F4F0E8;
+    --ux-ink-2:rgba(244,240,232,.68);
+    --ux-ink-3:rgba(244,240,232,.42);
+    --ux-line:rgba(255,255,255,.08);
+    --ux-line-2:rgba(255,255,255,.16);
+    --ux-accent:#B7A4FF;
+    --ux-accent-2:#7DB4FF;
+    --ux-accent-soft:rgba(183,164,255,.15);
+    --ux-accent-ink:#0B0C12;
+    --ux-mint:#7EE8C0;
+    --ux-warn:#FFB26B;
+    --ux-danger:#FF7D8C;
+    --ux-glass:rgba(255,255,255,.07);
+    --ux-glass-line:rgba(255,255,255,.18);
+    --ux-shadow:rgba(0,0,0,.45);
+    --ux-shadow-strong:rgba(0,0,0,.72);
+    --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#07080D;
+  --ux-surface:#13141C;
+  --ux-surface-2:#1A1B25;
+  --ux-surface-3:#252632;
+  --ux-ink:#F4F0E8;
+  --ux-ink-2:rgba(244,240,232,.68);
+  --ux-ink-3:rgba(244,240,232,.42);
+  --ux-line:rgba(255,255,255,.08);
+  --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#B7A4FF;
+  --ux-accent-2:#7DB4FF;
+  --ux-accent-soft:rgba(183,164,255,.15);
+  --ux-accent-ink:#0B0C12;
+  --ux-mint:#7EE8C0;
+  --ux-warn:#FFB26B;
+  --ux-danger:#FF7D8C;
+  --ux-glass:rgba(255,255,255,.07);
+  --ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);
+  --ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+}
+
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .ux,.ux *,.ux *::before,.ux *::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
+</style>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ux-page);font-family:ui-sans-serif,system-ui,sans-serif}
+/* body 必须是普通块级：一旦用 grid 居中，#fit 会被撑到 max-content，缩放因子就失效 */
+#fit{display:grid;place-items:center;padding:14px;width:100%;box-sizing:border-box}
+/* 只有在浏览器里单独打开时才做整屏垂直居中；被 iframe 嵌入时不做，避免高度自指 */
+body.standalone #fit{min-height:100vh;align-content:center}
+#fit>*{transform-origin:top center}
+</style></head>
+<body><div id="fit" data-w="300" data-h="500" data-fluid="0">
+<!-- Lucian UX/UI Prompt #294 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#294 -->
+<!--
+Element: Device that assembles on scroll
+ID: 294 · Category: Scroll Motion · Tags: scroll, exploded, product, isometric, 3d
+What it does: At first the phone’s glass, display, logic board, battery and back float apart in layers at an angle, each linked to a label by a line. Scroll down and the layers come down one at a time and lock together while the labels fold away, and once it is assembled the screen switches on.
+How to use it: Scroll down inside the card to assemble it, and back up to take it apart
+Footprint: fixed size, tall
+Needs: tokens.css (the --ux-* theme tokens and the .ux base). Map the tokens to the project's theme variables.
+Live demo: https://lucianlabs.dev/uxui-prompt/#294
+-->
+<style>
+.u294{position:relative;width:300px;height:500px;border-radius:30px;background:radial-gradient(90% 60% at 50% 40%,var(--ux-surface),var(--ux-surface-2));box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong);overflow:hidden}
+.u294-sc{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;outline:none}
+.u294-sc::-webkit-scrollbar{display:none}
+.u294-run{height:1200px}
+.u294-st{position:sticky;top:0;height:500px}
+.u294-k{position:absolute;left:20px;top:20px;margin:0;font-size:20px;font-weight:880;letter-spacing:-.03em}
+.u294-ok{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:13px;font-weight:800;color:var(--ux-mint);opacity:var(--done,0)}
+.u294-iso{position:absolute;left:50%;top:56%;width:0;height:0;transform:rotateX(58deg) rotateZ(-38deg);transform-style:preserve-3d}
+.u294-L{position:absolute;left:-60px;top:-110px;width:120px;height:220px;border-radius:22px;transform:translateZ(var(--z));transition:none}
+.u294-L.g{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(200,220,255,.35));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px var(--ux-line-2)}
+.u294-L.d{background:linear-gradient(135deg,#1B1E3A,#0B0C12);box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.u294-L.d::after{content:"";position:absolute;inset:8px;border-radius:16px;background:radial-gradient(70% 50% at 30% 30%,#7048E8,transparent 70%),radial-gradient(60% 50% at 80% 80%,#15AABF,transparent 70%),#151626;opacity:var(--on,0);transition:opacity .5s}
+.u294-L.b{background:#1E7A4F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.u294-L.b::before{content:"";position:absolute;left:20px;top:24px;width:46px;height:46px;border-radius:6px;background:#2B2D33;box-shadow:54px 10px 0 -10px #C0A060,0 80px 0 -14px #2B2D33,40px 120px 0 -16px #C0A060}
+.u294-L.y{background:linear-gradient(135deg,#ADB5BD,#868E96);border-radius:16px;left:-48px;top:-80px;width:96px;height:160px}
+.u294-L.y::after{content:"";position:absolute;inset:16px;border:2px dashed rgba(255,255,255,.4);border-radius:10px}
+.u294-L.k{background:linear-gradient(135deg,#E9ECEF,#CED4DA);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.08),0 20px 30px rgba(0,0,0,.15)}
+.u294-lb{position:absolute;left:186px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ux-ink-2);white-space:nowrap;transform:translateY(-50%);transform-origin:0 50%}
+.u294-lb::before{content:"";width:28px;height:1.5px;background:var(--ux-line-2)}
+</style>
+<div class="ux u294">
+  <div class="u294-sc" tabindex="0" aria-label="Exploded view, scroll to assemble">
+    <div class="u294-run"><div class="u294-st">
+      <p class="u294-k">Look inside</p>
+      <div class="u294-iso" aria-hidden="true"><span class="u294-L k"></span><span class="u294-L y"></span><span class="u294-L b"></span><span class="u294-L d"></span><span class="u294-L g"></span></div>
+      <div class="u294-lbs" aria-hidden="true"></div>
+      <p class="u294-ok">Assembled</p>
+    </div></div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var sc = root.querySelector('.u294-sc'), st = root.querySelector('.u294-st'), lbs = root.querySelector('.u294-lbs');
+  var layers = Array.prototype.slice.call(root.querySelectorAll('.u294-L')).reverse();
+  var PARTS = ['Cover glass', 'Display', 'Logic board', 'Battery', 'Back panel'];
+  var SPREAD = [200, 140, 80, 30, 0], TIGHT = [14, 11, 7, 4, 0];
+  var labels = PARTS.map(function (p) { var l = document.createElement('span'); l.className = 'u294-lb'; l.textContent = p; lbs.appendChild(l); return l; });
+  st.querySelector('.u294-iso').setAttribute('aria-label', PARTS.join(', '));
+  var raf = 0;
+  function draw() {
+    raf = 0;
+    var max = sc.scrollHeight - sc.clientHeight, p = max ? Math.min(1, sc.scrollTop / max) : 0;
+    layers.forEach(function (L, i) {
+      var start = (layers.length - 1 - i) * 0.14, k = Math.max(0, Math.min(1, (p - start) / 0.4)), e = k * k * (3 - 2 * k);
+      var z = SPREAD[i] + (TIGHT[i] - SPREAD[i]) * e;
+      L.style.setProperty('--z', z.toFixed(1) + 'px');
+      var lb = labels[i];
+      lb.style.top = (280 - z * 0.72 - (4 - i) * 6).toFixed(1) + 'px';
+      lb.style.opacity = (1 - e * 1.3).toFixed(2);
+      lb.style.transform = 'translateY(-50%) scaleX(' + (1 - e * 0.6).toFixed(2) + ')';
+    });
+    var done = p > 0.92 ? 1 : 0;
+    st.style.setProperty('--done', done);
+    layers[1].style.setProperty('--on', done);
+  }
+  sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+  draw();
+})();
+</script>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search)
+  var t = q.get('t')
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t
+  // 单独打开时整屏居中，嵌入时保持内容高度
+  if (window.top === window.self) document.body.classList.add('standalone')
+  var fit = document.getElementById('fit')
+  var natW = +fit.dataset.w, fluid = fit.dataset.fluid === '1'
+  // 元素本体是 .ux 根节点（前面还有注释与 <style>，不能用 firstElementChild）
+  var el = fit.querySelector('.ux') || fit.lastElementChild
+  var canZoom = !!(window.CSS && CSS.supports && CSS.supports('zoom', '0.5'))
+  function resize(){
+    var avail = fit.clientWidth - 28
+    var s = fluid ? 1 : Math.min(1, avail / natW)
+    if (el && !fluid) {
+      if (canZoom) {
+        // zoom 会参与布局，缩放后宽度即真实占位，不会溢出
+        el.style.transform = ''
+        el.style.zoom = s < 1 ? s : ''
+        fit.style.height = ''
+      } else {
+        el.style.zoom = ''
+        el.style.transform = s < 1 ? 'scale(' + s + ')' : ''
+        if (fit.style.height) fit.style.height = ''
+        var h = el.getBoundingClientRect().height
+        fit.style.height = Math.ceil(h + 28) + 'px'
+      }
+    } else if (fit.style.height) {
+      fit.style.height = ''
+    }
+    report()
+  }
+  var raf = 0
+  function report(){
+    cancelAnimationFrame(raf)
+    raf = requestAnimationFrame(function(){
+      // 量 #fit 自身而不是 body：body 有 min-height:100vh，量它会与 iframe 高度自指
+      var h = Math.ceil(fit.getBoundingClientRect().height)
+      try { parent.postMessage({ lucian: true, id: '294', h: h }, '*') } catch(e) {}
+    })
+  }
+  resize()
+  addEventListener('resize', resize)
+  try { new ResizeObserver(report).observe(document.body) } catch(e) {}
+  addEventListener('message', function(e){
+    var d = e.data
+    if (d && d.type === 'theme' && (d.theme === 'dark' || d.theme === 'light')) {
+      document.documentElement.dataset.theme = d.theme
+      requestAnimationFrame(function(){ resize() })
+    }
+  })
+})();
+</script></body></html>

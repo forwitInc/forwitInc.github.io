@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#476 Read aloud</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236A57F2'/%3E%3C/svg%3E">
+<style>/* Lucian UX/UI Prompt theme tokens · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/
+   Every element reads its colors from these --ux-* tokens and uses the .ux base rules below. */
+:root{
+  color-scheme:light;
+  --ux-page:#F4F2EE;
+  --ux-surface:#FFFFFF;
+  --ux-surface-2:#F5F3EF;
+  --ux-surface-3:#EAE7E1;
+  --ux-ink:#16151B;
+  --ux-ink-2:#57535F;
+  --ux-ink-3:#8E8A97;
+  --ux-line:rgba(22,21,27,.09);
+  --ux-line-2:rgba(22,21,27,.17);
+  --ux-accent:#6A57F2;
+  --ux-accent-2:#2F8FE0;
+  --ux-accent-soft:rgba(106,87,242,.12);
+  --ux-accent-ink:#FFFFFF;
+  --ux-mint:#119C72;
+  --ux-warn:#D6731E;
+  --ux-danger:#D93A55;
+  --ux-glass:rgba(255,255,255,.58);
+  --ux-glass-line:rgba(255,255,255,.85);
+  --ux-shadow:rgba(40,30,80,.14);
+  --ux-shadow-strong:rgba(40,30,80,.3);
+  --ux-grad:linear-gradient(120deg,#7B61FF,#3D8BFF 55%,#1FB89A);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ux-page:#07080D;
+    --ux-surface:#13141C;
+    --ux-surface-2:#1A1B25;
+    --ux-surface-3:#252632;
+    --ux-ink:#F4F0E8;
+    --ux-ink-2:rgba(244,240,232,.68);
+    --ux-ink-3:rgba(244,240,232,.42);
+    --ux-line:rgba(255,255,255,.08);
+    --ux-line-2:rgba(255,255,255,.16);
+    --ux-accent:#B7A4FF;
+    --ux-accent-2:#7DB4FF;
+    --ux-accent-soft:rgba(183,164,255,.15);
+    --ux-accent-ink:#0B0C12;
+    --ux-mint:#7EE8C0;
+    --ux-warn:#FFB26B;
+    --ux-danger:#FF7D8C;
+    --ux-glass:rgba(255,255,255,.07);
+    --ux-glass-line:rgba(255,255,255,.18);
+    --ux-shadow:rgba(0,0,0,.45);
+    --ux-shadow-strong:rgba(0,0,0,.72);
+    --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#07080D;
+  --ux-surface:#13141C;
+  --ux-surface-2:#1A1B25;
+  --ux-surface-3:#252632;
+  --ux-ink:#F4F0E8;
+  --ux-ink-2:rgba(244,240,232,.68);
+  --ux-ink-3:rgba(244,240,232,.42);
+  --ux-line:rgba(255,255,255,.08);
+  --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#B7A4FF;
+  --ux-accent-2:#7DB4FF;
+  --ux-accent-soft:rgba(183,164,255,.15);
+  --ux-accent-ink:#0B0C12;
+  --ux-mint:#7EE8C0;
+  --ux-warn:#FFB26B;
+  --ux-danger:#FF7D8C;
+  --ux-glass:rgba(255,255,255,.07);
+  --ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);
+  --ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+}
+
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .ux,.ux *,.ux *::before,.ux *::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
+</style>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ux-page);font-family:ui-sans-serif,system-ui,sans-serif}
+/* body 必须是普通块级：一旦用 grid 居中，#fit 会被撑到 max-content，缩放因子就失效 */
+#fit{display:grid;place-items:center;padding:14px;width:100%;box-sizing:border-box}
+/* 只有在浏览器里单独打开时才做整屏垂直居中；被 iframe 嵌入时不做，避免高度自指 */
+body.standalone #fit{min-height:100vh;align-content:center}
+#fit>*{transform-origin:top center}
+</style></head>
+<body><div id="fit" data-w="340" data-h="300" data-fluid="0">
+<!-- Lucian UX/UI Prompt #476 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#476 -->
+<!--
+Element: Read aloud
+ID: 476 · Category: Text Motion · Tags: read-aloud, karaoke, text-highlight, audio, progress-underline, play-pause
+What it does: Press Listen and the paragraph lights up word by word at reading pace, each word filling from the left while a violet underline follows up to where it has read. The triangle splits into a pause icon, and pressing again picks up right where it stopped. Click any word to jump there.
+How to use it: Press play, then pause and resume midway
+Footprint: fixed size, square
+Needs: tokens.css (the --ux-* theme tokens and the .ux base). Map the tokens to the project's theme variables.
+Live demo: https://lucianlabs.dev/uxui-prompt/#476
+-->
+<style>
+.u476{position:relative;width:340px;height:300px;display:grid;place-items:center}
+.u476-c{position:relative;width:296px;padding:14px 18px 18px;border-radius:20px;background:var(--ux-surface);background:light-dark(var(--ux-surface),var(--ux-surface-2));box-shadow:0 0 0 1px var(--ux-line),0 1px 2px var(--ux-shadow),0 20px 40px -26px var(--ux-shadow-strong)}
+.u476-hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.u476-pl{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--ux-accent);color:var(--ux-accent-ink);box-shadow:0 6px 14px -8px var(--ux-accent);transition:transform .5s cubic-bezier(.34,1.8,.5,1)}
+.u476-pl:hover{transform:scale(1.06)}
+.u476-pl:active{transform:scale(.9);transition-duration:.12s}
+.u476 .u476-pl:focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+
+.u476-rg{position:absolute;inset:-4px;width:44px;height:44px;transform:rotate(-90deg);pointer-events:none}
+.u476-rg circle{fill:none;stroke:var(--ux-accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:132;stroke-dashoffset:calc(132 - 132 * var(--u476-t,0));opacity:.45}
+.u476-ic{position:relative;width:12px;height:13px;transform:translateX(1px);transition:transform .35s cubic-bezier(.5,0,.2,1)}
+.u476-ic i{position:absolute;inset:0;background:currentColor;transition:clip-path .34s cubic-bezier(.5,0,.2,1.2)}
+.u476-ic i:first-child{clip-path:polygon(0% 0%,50% 25%,50% 75%,0% 100%)}
+.u476-ic i:last-child{clip-path:polygon(50% 25%,100% 50%,100% 50%,50% 75%)}
+.u476.is-play .u476-ic{transform:none}
+.u476.is-play .u476-ic i:first-child{clip-path:polygon(6% 0%,38% 0%,38% 100%,6% 100%)}
+.u476.is-play .u476-ic i:last-child{clip-path:polygon(62% 0%,94% 0%,94% 100%,62% 100%)}
+.u476-hd b{flex:1;font-size:13.5px;font-weight:700;letter-spacing:-.015em}
+.u476-tm{font-size:11.5px;font-weight:600;color:var(--ux-ink-3);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+.u476-tx{position:relative;z-index:0;margin:0;font-size:16px;font-weight:600;line-height:1.78;letter-spacing:-.02em;color:var(--ux-ink-3)}
+.u476-w{--u476-p:0;--u476-lit:var(--ux-ink);--u476-dim:color-mix(in srgb,var(--ux-ink) 26%,transparent);position:relative;color:transparent;background-image:linear-gradient(90deg,var(--u476-lit) calc(var(--u476-p) * 125% - 25%),var(--u476-dim) calc(var(--u476-p) * 125%));-webkit-background-clip:text;background-clip:text;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.u476-w::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:2px;background:var(--ux-accent);opacity:.7;transform-origin:0 50%;transform:scaleX(var(--u476-p));pointer-events:none}
+.u476-w.is-done{--u476-p:1}
+.u476-w.is-done::after{opacity:.3;transition:opacity .8s var(--ux-ease)}
+.u476-w.is-now::before{content:"";position:absolute;left:-3px;right:-1px;top:1px;bottom:2px;border-radius:6px;background:var(--ux-accent-soft);z-index:-1;opacity:0;animation:u476-now .5s var(--ux-ease) forwards;pointer-events:none}
+@keyframes u476-now{0%{opacity:0;transform:scale(.85)}35%{opacity:1;transform:scale(1.04)}100%{opacity:.7;transform:none}}
+</style>
+<div class="ux u476">
+  <section class="u476-c">
+    <div class="u476-hd">
+      <button type="button" class="u476-pl" aria-label="Read aloud"><svg class="u476-rg" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21"/></svg><span class="u476-ic" aria-hidden="true"><i></i><i></i></span></button>
+      <b>Listen</b>
+      <span class="u476-tm" aria-hidden="true">0:00 / 0:05</span>
+    </div>
+    <p class="u476-tx">Good design is hard to notice. People don’t look at the screen, they look at what they came to do.</p>
+  </section>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var pl = root.querySelector('.u476-pl'), tx = root.querySelector('.u476-tx'), tm = root.querySelector('.u476-tm');
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var T = { play: 'Read aloud', pause: 'Pause' };
+  var parts = tx.textContent.trim().split(/(\s+)/), words = [], at = 0;
+  tx.textContent = '';
+  for (var i = 0; i < parts.length; i += 2) {
+    var w = parts[i], sp = parts[i + 1] || '';
+    var s = document.createElement('span');
+    s.className = 'u476-w';
+    s.textContent = w + sp;
+    tx.appendChild(s);
+    var hangul = (w.match(/[\uAC00-\uD7A3]/g) || []).length, latin = (w.match(/[A-Za-z0-9]/g) || []).length;
+    var dur = 150 + 62 * hangul + 34 * latin;
+    var gap = /[.!?]$/.test(w) ? 320 : /[,;:]$/.test(w) ? 150 : 0;
+    words.push({ el: s, start: at, dur: dur });
+    at += dur + gap;
+  }
+  var TOTAL = at, t = 0, playing = false, last = 0, raf = 0, cur = -2;
+  function fmt(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function paint() {
+    var now = -1;
+    words.forEach(function (o, k) {
+      var p = Math.max(0, Math.min(1, (t - o.start) / o.dur));
+      if (rm && p > 0) p = 1;
+      if (t >= o.start && t < o.start + o.dur) now = k;
+      o.el.classList.toggle('is-done', p >= 1);
+      if (p > 0 && p < 1) o.el.style.setProperty('--u476-p', p.toFixed(3)); else o.el.style.removeProperty('--u476-p');
+    });
+    if (now !== cur) {
+      if (cur >= 0 && words[cur]) words[cur].el.classList.remove('is-now');
+      if (now >= 0 && playing) words[now].el.classList.add('is-now');
+      cur = now;
+    }
+    pl.style.setProperty('--u476-t', (t / TOTAL).toFixed(4));
+    tm.textContent = fmt(t >= TOTAL ? TOTAL + 999 : t) + ' / ' + fmt(TOTAL + 999);
+  }
+  function tick(nowT) {
+    if (!root.isConnected) { playing = false; return; }
+    if (!playing) return;
+    t += nowT - last;
+    last = nowT;
+    if (t >= TOTAL) { t = TOTAL; paint(); set(false); return; }
+    paint();
+    raf = requestAnimationFrame(tick);
+  }
+  function set(on) {
+    playing = on;
+    root.classList.toggle('is-play', on);
+    pl.setAttribute('aria-label', on ? T.pause : T.play);
+    cancelAnimationFrame(raf);
+    if (!on && cur >= 0 && words[cur]) { words[cur].el.classList.remove('is-now'); cur = -2; }
+    if (on) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  }
+  pl.addEventListener('click', function () {
+    if (!playing && t >= TOTAL) { t = 0; paint(); }
+    set(!playing);
+  });
+  tx.addEventListener('click', function (e) {
+    var k = words.map(function (o) { return o.el; }).indexOf(e.target);
+    if (k < 0) return;
+    t = words[k].start;
+    cur = -2;
+    paint();
+    if (!playing) set(true);
+  });
+  paint();
+})();
+</script>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search)
+  var t = q.get('t')
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t
+  // 单独打开时整屏居中，嵌入时保持内容高度
+  if (window.top === window.self) document.body.classList.add('standalone')
+  var fit = document.getElementById('fit')
+  var natW = +fit.dataset.w, fluid = fit.dataset.fluid === '1'
+  // 元素本体是 .ux 根节点（前面还有注释与 <style>，不能用 firstElementChild）
+  var el = fit.querySelector('.ux') || fit.lastElementChild
+  var canZoom = !!(window.CSS && CSS.supports && CSS.supports('zoom', '0.5'))
+  function resize(){
+    var avail = fit.clientWidth - 28
+    var s = fluid ? 1 : Math.min(1, avail / natW)
+    if (el && !fluid) {
+      if (canZoom) {
+        // zoom 会参与布局，缩放后宽度即真实占位，不会溢出
+        el.style.transform = ''
+        el.style.zoom = s < 1 ? s : ''
+        fit.style.height = ''
+      } else {
+        el.style.zoom = ''
+        el.style.transform = s < 1 ? 'scale(' + s + ')' : ''
+        if (fit.style.height) fit.style.height = ''
+        var h = el.getBoundingClientRect().height
+        fit.style.height = Math.ceil(h + 28) + 'px'
+      }
+    } else if (fit.style.height) {
+      fit.style.height = ''
+    }
+    report()
+  }
+  var raf = 0
+  function report(){
+    cancelAnimationFrame(raf)
+    raf = requestAnimationFrame(function(){
+      // 量 #fit 自身而不是 body：body 有 min-height:100vh，量它会与 iframe 高度自指
+      var h = Math.ceil(fit.getBoundingClientRect().height)
+      try { parent.postMessage({ lucian: true, id: '476', h: h }, '*') } catch(e) {}
+    })
+  }
+  resize()
+  addEventListener('resize', resize)
+  try { new ResizeObserver(report).observe(document.body) } catch(e) {}
+  addEventListener('message', function(e){
+    var d = e.data
+    if (d && d.type === 'theme' && (d.theme === 'dark' || d.theme === 'light')) {
+      document.documentElement.dataset.theme = d.theme
+      requestAnimationFrame(function(){ resize() })
+    }
+  })
+})();
+</script></body></html>

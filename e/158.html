@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#158 Profit waterfall bridge</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236A57F2'/%3E%3C/svg%3E">
+<style>/* Lucian UX/UI Prompt theme tokens · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/
+   Every element reads its colors from these --ux-* tokens and uses the .ux base rules below. */
+:root{
+  color-scheme:light;
+  --ux-page:#F4F2EE;
+  --ux-surface:#FFFFFF;
+  --ux-surface-2:#F5F3EF;
+  --ux-surface-3:#EAE7E1;
+  --ux-ink:#16151B;
+  --ux-ink-2:#57535F;
+  --ux-ink-3:#8E8A97;
+  --ux-line:rgba(22,21,27,.09);
+  --ux-line-2:rgba(22,21,27,.17);
+  --ux-accent:#6A57F2;
+  --ux-accent-2:#2F8FE0;
+  --ux-accent-soft:rgba(106,87,242,.12);
+  --ux-accent-ink:#FFFFFF;
+  --ux-mint:#119C72;
+  --ux-warn:#D6731E;
+  --ux-danger:#D93A55;
+  --ux-glass:rgba(255,255,255,.58);
+  --ux-glass-line:rgba(255,255,255,.85);
+  --ux-shadow:rgba(40,30,80,.14);
+  --ux-shadow-strong:rgba(40,30,80,.3);
+  --ux-grad:linear-gradient(120deg,#7B61FF,#3D8BFF 55%,#1FB89A);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ux-page:#07080D;
+    --ux-surface:#13141C;
+    --ux-surface-2:#1A1B25;
+    --ux-surface-3:#252632;
+    --ux-ink:#F4F0E8;
+    --ux-ink-2:rgba(244,240,232,.68);
+    --ux-ink-3:rgba(244,240,232,.42);
+    --ux-line:rgba(255,255,255,.08);
+    --ux-line-2:rgba(255,255,255,.16);
+    --ux-accent:#B7A4FF;
+    --ux-accent-2:#7DB4FF;
+    --ux-accent-soft:rgba(183,164,255,.15);
+    --ux-accent-ink:#0B0C12;
+    --ux-mint:#7EE8C0;
+    --ux-warn:#FFB26B;
+    --ux-danger:#FF7D8C;
+    --ux-glass:rgba(255,255,255,.07);
+    --ux-glass-line:rgba(255,255,255,.18);
+    --ux-shadow:rgba(0,0,0,.45);
+    --ux-shadow-strong:rgba(0,0,0,.72);
+    --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#07080D;
+  --ux-surface:#13141C;
+  --ux-surface-2:#1A1B25;
+  --ux-surface-3:#252632;
+  --ux-ink:#F4F0E8;
+  --ux-ink-2:rgba(244,240,232,.68);
+  --ux-ink-3:rgba(244,240,232,.42);
+  --ux-line:rgba(255,255,255,.08);
+  --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#B7A4FF;
+  --ux-accent-2:#7DB4FF;
+  --ux-accent-soft:rgba(183,164,255,.15);
+  --ux-accent-ink:#0B0C12;
+  --ux-mint:#7EE8C0;
+  --ux-warn:#FFB26B;
+  --ux-danger:#FF7D8C;
+  --ux-glass:rgba(255,255,255,.07);
+  --ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);
+  --ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+}
+
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .ux,.ux *,.ux *::before,.ux *::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
+</style>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ux-page);font-family:ui-sans-serif,system-ui,sans-serif}
+/* body 必须是普通块级：一旦用 grid 居中，#fit 会被撑到 max-content，缩放因子就失效 */
+#fit{display:grid;place-items:center;padding:14px;width:100%;box-sizing:border-box}
+/* 只有在浏览器里单独打开时才做整屏垂直居中；被 iframe 嵌入时不做，避免高度自指 */
+body.standalone #fit{min-height:100vh;align-content:center}
+#fit>*{transform-origin:top center}
+</style></head>
+<body><div id="fit" data-w="360" data-h="220" data-fluid="1">
+<!-- Lucian UX/UI Prompt #158 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#158 -->
+<!--
+Element: Profit waterfall bridge
+ID: 158 · Category: Analytics & Data · Tags: waterfall-breakdown, analytics
+What it does: A waterfall chart that walks from a starting value through gains and costs to the total. Switch off “With costs” and the cost bars fade while the total recalculates.
+How to use it: Press “With costs” at the top right
+Footprint: fluid width (follows its container)
+Needs: tokens.css (the --ux-* theme tokens and the .ux base). Map the tokens to the project's theme variables.
+Live demo: https://lucianlabs.dev/uxui-prompt/#158
+-->
+<style>.u158{width:100%;max-width:390px;padding:16px;position:relative;font-size:13px;line-height:1.45}.u158 button{border:1px solid var(--ux-line-2);background:var(--ux-surface);padding:8px 12px;border-radius:10px;min-height:44px;font-size:12px;transition:background .2s,transform .3s var(--ux-ease)}.u158 button[aria-pressed="true"]{background:var(--ux-accent-soft);border-color:var(--ux-accent)}.u158 button:active{transform:scale(.97)}.u158 small{color:var(--ux-ink-2);font-size:12px}.u158 .status{margin-top:10px;color:var(--ux-ink-2);font-size:12px;line-height:1.5}.u158 .status b{color:var(--ux-ink)}.u158 .controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.u158 svg{display:block;width:100%;overflow:visible}.u158 svg text{font-family:inherit;fill:var(--ux-ink-2);font-size:11px}.u158 .gridline{stroke:var(--ux-line-2);fill:none}.u158 input[type="range"]{width:100%;height:44px;accent-color:var(--ux-accent);margin:0}.u158 .inline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.u158{border-radius:8px;border:1px solid var(--ux-line-2);box-shadow:7px 7px 0 var(--ux-surface-3)}.u158 .ledger{display:flex;align-items:start;height:184px;gap:10px;padding-top:20px;margin-top:10px;border-bottom:1px solid var(--ux-line-2)}.u158 .step{position:relative;flex:1;height:140px}.u158 .brick{position:absolute;width:100%;background:var(--ux-mint);bottom:calc(var(--start)*1px);height:calc(var(--size)*1px);border-radius:3px;transition:height .6s,bottom .6s,opacity .4s}.u158 .step.negative .brick{background:var(--ux-danger)}.u158 .step.total .brick{background:var(--ux-accent)}.u158 .brick b{display:block;text-align:center;font-size:10px;position:absolute;top:-18px;left:0;right:0;color:var(--ux-ink)}.u158 .step small{position:absolute;bottom:-20px;width:100%;text-align:center;font-size:10px;white-space:nowrap}.u158 .step::after{content:"";height:1px;position:absolute;width:calc(100% + 10px);left:0;bottom:calc((var(--start) + var(--size))*1px);background:var(--ux-line-2);z-index:0}.u158 .step.total::after{display:none}.u158{min-height:0;box-shadow:none}.u158 .status{background:transparent;border:0;padding:0;min-height:0;height:auto}.u158 .inline{margin-bottom:8px}.u158{background:transparent;border:0;box-shadow:none;border-radius:0}.u158 .ledger{margin-top:0;height:170px}.u158 .brick b,.u158 .step small{font-size:12px}.u158 .step.total .brick{background:var(--ux-ink-2)}.u158 .cost{border:0;background:var(--ux-surface-3)}.u158 .status{text-align:right}</style>
+<div class="ux u158"><div class="inline"><small>Unit · $K</small><button class="cost" aria-pressed="true">With costs</button></div><div class="ledger"><div class="step" style="--start:0;--size:80"><div class="brick"><b>80</b></div><small>Start</small></div><div class="step" style="--start:80;--size:40"><div class="brick"><b>+40</b></div><small>Sales</small></div><div class="step negative" style="--start:90;--size:30"><div class="brick"><b>−30</b></div><small>COGS</small></div><div class="step negative" style="--start:75;--size:15"><div class="brick"><b>−15</b></div><small>Opex</small></div><div class="step total" style="--start:0;--size:75"><div class="brick"><b>75</b></div><small>Total</small></div></div><div class="status" aria-live="polite"></div></div>
+<script>
+(()=>{const root=document.currentScript.previousElementSibling;const q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)];let costs=true;function draw(){q('.cost').setAttribute('aria-pressed',costs);q('.cost').textContent=costs?'With costs':'Without costs';qa('.negative').forEach(x=>x.style.opacity=costs?1:.18);q('.total').style.setProperty('--size',costs?75:120);q('.total b').textContent=costs?75:120;q('.status').innerHTML=`Total <b>$${costs?75:120}K</b>`;root.dataset.state=String(costs)}q('.cost').onclick=()=>{costs=!costs;draw()};draw();})();
+</script>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search)
+  var t = q.get('t')
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t
+  // 单独打开时整屏居中，嵌入时保持内容高度
+  if (window.top === window.self) document.body.classList.add('standalone')
+  var fit = document.getElementById('fit')
+  var natW = +fit.dataset.w, fluid = fit.dataset.fluid === '1'
+  // 元素本体是 .ux 根节点（前面还有注释与 <style>，不能用 firstElementChild）
+  var el = fit.querySelector('.ux') || fit.lastElementChild
+  var canZoom = !!(window.CSS && CSS.supports && CSS.supports('zoom', '0.5'))
+  function resize(){
+    var avail = fit.clientWidth - 28
+    var s = fluid ? 1 : Math.min(1, avail / natW)
+    if (el && !fluid) {
+      if (canZoom) {
+        // zoom 会参与布局，缩放后宽度即真实占位，不会溢出
+        el.style.transform = ''
+        el.style.zoom = s < 1 ? s : ''
+        fit.style.height = ''
+      } else {
+        el.style.zoom = ''
+        el.style.transform = s < 1 ? 'scale(' + s + ')' : ''
+        if (fit.style.height) fit.style.height = ''
+        var h = el.getBoundingClientRect().height
+        fit.style.height = Math.ceil(h + 28) + 'px'
+      }
+    } else if (fit.style.height) {
+      fit.style.height = ''
+    }
+    report()
+  }
+  var raf = 0
+  function report(){
+    cancelAnimationFrame(raf)
+    raf = requestAnimationFrame(function(){
+      // 量 #fit 自身而不是 body：body 有 min-height:100vh，量它会与 iframe 高度自指
+      var h = Math.ceil(fit.getBoundingClientRect().height)
+      try { parent.postMessage({ lucian: true, id: '158', h: h }, '*') } catch(e) {}
+    })
+  }
+  resize()
+  addEventListener('resize', resize)
+  try { new ResizeObserver(report).observe(document.body) } catch(e) {}
+  addEventListener('message', function(e){
+    var d = e.data
+    if (d && d.type === 'theme' && (d.theme === 'dark' || d.theme === 'light')) {
+      document.documentElement.dataset.theme = d.theme
+      requestAnimationFrame(function(){ resize() })
+    }
+  })
+})();
+</script></body></html>

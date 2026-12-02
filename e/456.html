@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#456 Ghost suggestion</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236A57F2'/%3E%3C/svg%3E">
+<style>/* Lucian UX/UI Prompt theme tokens · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/
+   Every element reads its colors from these --ux-* tokens and uses the .ux base rules below. */
+:root{
+  color-scheme:light;
+  --ux-page:#F4F2EE;
+  --ux-surface:#FFFFFF;
+  --ux-surface-2:#F5F3EF;
+  --ux-surface-3:#EAE7E1;
+  --ux-ink:#16151B;
+  --ux-ink-2:#57535F;
+  --ux-ink-3:#8E8A97;
+  --ux-line:rgba(22,21,27,.09);
+  --ux-line-2:rgba(22,21,27,.17);
+  --ux-accent:#6A57F2;
+  --ux-accent-2:#2F8FE0;
+  --ux-accent-soft:rgba(106,87,242,.12);
+  --ux-accent-ink:#FFFFFF;
+  --ux-mint:#119C72;
+  --ux-warn:#D6731E;
+  --ux-danger:#D93A55;
+  --ux-glass:rgba(255,255,255,.58);
+  --ux-glass-line:rgba(255,255,255,.85);
+  --ux-shadow:rgba(40,30,80,.14);
+  --ux-shadow-strong:rgba(40,30,80,.3);
+  --ux-grad:linear-gradient(120deg,#7B61FF,#3D8BFF 55%,#1FB89A);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ux-page:#07080D;
+    --ux-surface:#13141C;
+    --ux-surface-2:#1A1B25;
+    --ux-surface-3:#252632;
+    --ux-ink:#F4F0E8;
+    --ux-ink-2:rgba(244,240,232,.68);
+    --ux-ink-3:rgba(244,240,232,.42);
+    --ux-line:rgba(255,255,255,.08);
+    --ux-line-2:rgba(255,255,255,.16);
+    --ux-accent:#B7A4FF;
+    --ux-accent-2:#7DB4FF;
+    --ux-accent-soft:rgba(183,164,255,.15);
+    --ux-accent-ink:#0B0C12;
+    --ux-mint:#7EE8C0;
+    --ux-warn:#FFB26B;
+    --ux-danger:#FF7D8C;
+    --ux-glass:rgba(255,255,255,.07);
+    --ux-glass-line:rgba(255,255,255,.18);
+    --ux-shadow:rgba(0,0,0,.45);
+    --ux-shadow-strong:rgba(0,0,0,.72);
+    --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#07080D;
+  --ux-surface:#13141C;
+  --ux-surface-2:#1A1B25;
+  --ux-surface-3:#252632;
+  --ux-ink:#F4F0E8;
+  --ux-ink-2:rgba(244,240,232,.68);
+  --ux-ink-3:rgba(244,240,232,.42);
+  --ux-line:rgba(255,255,255,.08);
+  --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#B7A4FF;
+  --ux-accent-2:#7DB4FF;
+  --ux-accent-soft:rgba(183,164,255,.15);
+  --ux-accent-ink:#0B0C12;
+  --ux-mint:#7EE8C0;
+  --ux-warn:#FFB26B;
+  --ux-danger:#FF7D8C;
+  --ux-glass:rgba(255,255,255,.07);
+  --ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);
+  --ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+}
+
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .ux,.ux *,.ux *::before,.ux *::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
+</style>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ux-page);font-family:ui-sans-serif,system-ui,sans-serif}
+/* body 必须是普通块级：一旦用 grid 居中，#fit 会被撑到 max-content，缩放因子就失效 */
+#fit{display:grid;place-items:center;padding:14px;width:100%;box-sizing:border-box}
+/* 只有在浏览器里单独打开时才做整屏垂直居中；被 iframe 嵌入时不做，避免高度自指 */
+body.standalone #fit{min-height:100vh;align-content:center}
+#fit>*{transform-origin:top center}
+</style></head>
+<body><div id="fit" data-w="340" data-h="300" data-fluid="0">
+<!-- Lucian UX/UI Prompt #456 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#456 -->
+<!--
+Element: Ghost suggestion
+ID: 456 · Category: Inputs & Search · Tags: autocomplete, ghost-text, inline-suggestion, ai, textarea, keyboard
+What it does: Pause while writing and the rest of the sentence fades in after the caret in grey, with a tiny Tab keycap at the end. Press Tab and ink spreads from the left as the grey text fills in solid and becomes yours; press Esc and it blurs away. Keep typing the same letters and the grey text shrinks to match.
+How to use it: Pause while writing, then press Tab to accept or Esc to dismiss
+Footprint: fixed size, square
+Needs: tokens.css (the --ux-* theme tokens and the .ux base). Map the tokens to the project's theme variables.
+Live demo: https://lucianlabs.dev/uxui-prompt/#456
+-->
+<style>
+.u456{position:relative;width:340px;height:300px;display:grid;place-items:center}
+.u456-box{position:relative;width:296px;padding:15px 17px;border-radius:18px;background:var(--ux-surface);background:light-dark(var(--ux-surface),var(--ux-surface-2));box-shadow:0 0 0 1px var(--ux-line-2),0 16px 34px -20px var(--ux-shadow-strong),0 2px 6px -3px var(--ux-shadow);cursor:text;transition:box-shadow .2s var(--ux-ease)}
+.u456-box:focus-within{box-shadow:0 0 0 1.5px var(--ux-accent),0 0 0 5px var(--ux-accent-soft),0 16px 34px -20px var(--ux-shadow-strong)}
+.u456-ta,.u456-ov{display:block;width:100%;height:72px;margin:0;padding:0;border:0;font-size:15.5px;font-weight:400;line-height:24px;letter-spacing:-.01em;white-space:pre-wrap;overflow-wrap:break-word;word-break:keep-all}
+.u456-ta{position:relative;z-index:1;resize:none;background:none;outline:none;color:var(--ux-ink);caret-color:var(--ux-accent);overflow:hidden}
+.u456-ta::placeholder{color:var(--ux-ink-3);opacity:1}
+.u456 .u456-ta:focus-visible{outline:none}
+.u456-ov{position:absolute;left:17px;top:15px;width:calc(100% - 34px);overflow:hidden;pointer-events:none;color:transparent}
+.u456-gh{opacity:0;filter:blur(3px);transition:opacity .3s var(--ux-ease),filter .3s var(--ux-ease)}
+.u456.is-ghost .u456-gh{opacity:1;filter:none}
+.u456-gt{background:linear-gradient(90deg,var(--ux-ink) 0 44%,var(--ux-ink-3) 56% 100%);background-size:240% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.u456.is-take .u456-gt{background-position:0 0;transition:background-position .42s cubic-bezier(.45,0,.25,1)}
+.u456-kb{display:inline-block;height:19px;font-family:inherit;margin-left:7px;padding:0 5px;border-radius:5px;vertical-align:1px;font-size:10.5px;font-weight:650;line-height:18px;letter-spacing:.01em;color:var(--ux-ink-3);background:var(--ux-surface-2);background:light-dark(var(--ux-surface-2),var(--ux-surface-3));box-shadow:inset 0 0 0 1px var(--ux-line-2),0 1.5px 0 var(--ux-line-2);transform:translateY(2px) scale(.6);opacity:0;transition:transform .5s cubic-bezier(.34,1.7,.5,1) .14s,opacity .2s var(--ux-ease) .14s,box-shadow .1s}
+.u456.is-ghost .u456-kb{transform:none;opacity:1}
+.u456.is-take .u456-kb{transform:translateY(1.5px) scale(.9);box-shadow:inset 0 0 0 1px var(--ux-line-2),0 0 0 var(--ux-line-2);opacity:0;transition:transform .1s var(--ux-ease),box-shadow .1s,opacity .2s var(--ux-ease) .12s}
+.u456-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+<div class="ux u456">
+  <div class="u456-box">
+    <div class="u456-ov" aria-hidden="true"></div>
+    <textarea class="u456-ta" rows="3" aria-label="Message" placeholder="Write a message" spellcheck="false" autocomplete="off">Can we move</textarea>
+  </div>
+  <p class="u456-sr u456-hint">Press Tab to accept the grey suggestion, or Esc to dismiss it</p>
+  <p class="u456-sr u456-live" role="status"></p>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var q = function (s) { return root.querySelector(s); };
+  var box = q('.u456-box'), ta = q('.u456-ta'), ov = q('.u456-ov'), hint = q('.u456-hint'), live = q('.u456-live');
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var uid = 'u456' + Math.random().toString(36).slice(2, 7);
+  hint.id = uid;
+  ta.setAttribute('aria-describedby', uid);
+  var T = { sug: 'Suggestion: {s}', took: 'Suggestion accepted' };
+  var SUG = ['Can we move tomorrow’s meeting to 3 PM?', 'I’ll share the files by end of day.', 'Please take a look. Thank you!'];
+  var PAUSE = 420;
+  var ghost = '', shown = false, taking = false, dismissed = false, tm = 0, hideT = 0;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find() {
+    var v = ta.value;
+    if (v.length < 2 || ta.selectionStart !== v.length || ta.selectionEnd !== v.length) return '';
+    for (var i = 0; i < SUG.length; i++) if (SUG[i].length > v.length && SUG[i].indexOf(v) === 0) return SUG[i].slice(v.length);
+    return '';
+  }
+  function paint() {
+    ov.innerHTML = '<span>' + esc(ta.value) + '</span>' + (ghost ? '<span class="u456-gh"><span class="u456-gt">' + esc(ghost) + '</span><kbd class="u456-kb">Tab</kbd></span>' : '');
+    ov.scrollTop = ta.scrollTop;
+  }
+  function show(g) {
+    clearTimeout(hideT);
+    ghost = g;
+    paint();
+    void ov.offsetWidth;
+    shown = true;
+    root.classList.add('is-ghost');
+    live.textContent = T.sug.replace('{s}', g.trim());
+  }
+  function hide() {
+    clearTimeout(tm);
+    if (!shown) { ghost = ''; paint(); return; }
+    shown = false;
+    root.classList.remove('is-ghost');
+    hideT = setTimeout(function () { if (root.isConnected && !shown) { ghost = ''; paint(); } }, rm ? 0 : 320);
+  }
+  function schedule() {
+    clearTimeout(tm);
+    tm = setTimeout(function () {
+      if (!root.isConnected || dismissed || taking) return;
+      var g = find();
+      if (g) show(g);
+    }, rm ? 0 : PAUSE);
+  }
+  function accept() {
+    if (!shown || taking) return false;
+    taking = true;
+    root.classList.add('is-take');
+    var full = ta.value + ghost;
+    setTimeout(function () {
+      if (!root.isConnected) return;
+      ta.value = full;
+      ta.setSelectionRange(full.length, full.length);
+      shown = false;
+      ghost = '';
+      root.classList.remove('is-ghost', 'is-take');
+      paint();
+      taking = false;
+      live.textContent = T.took;
+    }, rm ? 0 : 460);
+    return true;
+  }
+  ta.addEventListener('input', function () {
+    if (taking) return;
+    dismissed = false;
+    var g = find();
+    if (shown && g && g.length < ghost.length) { ghost = g; paint(); return; }
+    hide();
+    schedule();
+  });
+  ta.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab' && !e.shiftKey && shown) { e.preventDefault(); accept(); }
+    else if (e.key === 'ArrowRight' && shown && ta.selectionStart === ta.value.length) { e.preventDefault(); accept(); }
+    else if (e.key === 'Escape' && shown) { e.preventDefault(); e.stopPropagation(); dismissed = true; hide(); }
+  });
+  ta.addEventListener('click', function () { if (shown && ta.selectionStart !== ta.value.length) hide(); });
+  ta.addEventListener('blur', function () { if (shown) hide(); });
+  ta.addEventListener('scroll', function () { ov.scrollTop = ta.scrollTop; });
+  box.addEventListener('mousedown', function (e) { if (e.target === box) { e.preventDefault(); ta.focus({ preventScroll: true }); } });
+
+  ta.setSelectionRange(ta.value.length, ta.value.length);
+  var g0 = find();
+  if (g0) show(g0); else paint();
+})();
+</script>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search)
+  var t = q.get('t')
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t
+  // 单独打开时整屏居中，嵌入时保持内容高度
+  if (window.top === window.self) document.body.classList.add('standalone')
+  var fit = document.getElementById('fit')
+  var natW = +fit.dataset.w, fluid = fit.dataset.fluid === '1'
+  // 元素本体是 .ux 根节点（前面还有注释与 <style>，不能用 firstElementChild）
+  var el = fit.querySelector('.ux') || fit.lastElementChild
+  var canZoom = !!(window.CSS && CSS.supports && CSS.supports('zoom', '0.5'))
+  function resize(){
+    var avail = fit.clientWidth - 28
+    var s = fluid ? 1 : Math.min(1, avail / natW)
+    if (el && !fluid) {
+      if (canZoom) {
+        // zoom 会参与布局，缩放后宽度即真实占位，不会溢出
+        el.style.transform = ''
+        el.style.zoom = s < 1 ? s : ''
+        fit.style.height = ''
+      } else {
+        el.style.zoom = ''
+        el.style.transform = s < 1 ? 'scale(' + s + ')' : ''
+        if (fit.style.height) fit.style.height = ''
+        var h = el.getBoundingClientRect().height
+        fit.style.height = Math.ceil(h + 28) + 'px'
+      }
+    } else if (fit.style.height) {
+      fit.style.height = ''
+    }
+    report()
+  }
+  var raf = 0
+  function report(){
+    cancelAnimationFrame(raf)
+    raf = requestAnimationFrame(function(){
+      // 量 #fit 自身而不是 body：body 有 min-height:100vh，量它会与 iframe 高度自指
+      var h = Math.ceil(fit.getBoundingClientRect().height)
+      try { parent.postMessage({ lucian: true, id: '456', h: h }, '*') } catch(e) {}
+    })
+  }
+  resize()
+  addEventListener('resize', resize)
+  try { new ResizeObserver(report).observe(document.body) } catch(e) {}
+  addEventListener('message', function(e){
+    var d = e.data
+    if (d && d.type === 'theme' && (d.theme === 'dark' || d.theme === 'light')) {
+      document.documentElement.dataset.theme = d.theme
+      requestAnimationFrame(function(){ resize() })
+    }
+  })
+})();
+</script></body></html>

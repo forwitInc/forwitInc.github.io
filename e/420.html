@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#420 Feature tiles</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236A57F2'/%3E%3C/svg%3E">
+<style>/* Lucian UX/UI Prompt theme tokens · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/
+   Every element reads its colors from these --ux-* tokens and uses the .ux base rules below. */
+:root{
+  color-scheme:light;
+  --ux-page:#F4F2EE;
+  --ux-surface:#FFFFFF;
+  --ux-surface-2:#F5F3EF;
+  --ux-surface-3:#EAE7E1;
+  --ux-ink:#16151B;
+  --ux-ink-2:#57535F;
+  --ux-ink-3:#8E8A97;
+  --ux-line:rgba(22,21,27,.09);
+  --ux-line-2:rgba(22,21,27,.17);
+  --ux-accent:#6A57F2;
+  --ux-accent-2:#2F8FE0;
+  --ux-accent-soft:rgba(106,87,242,.12);
+  --ux-accent-ink:#FFFFFF;
+  --ux-mint:#119C72;
+  --ux-warn:#D6731E;
+  --ux-danger:#D93A55;
+  --ux-glass:rgba(255,255,255,.58);
+  --ux-glass-line:rgba(255,255,255,.85);
+  --ux-shadow:rgba(40,30,80,.14);
+  --ux-shadow-strong:rgba(40,30,80,.3);
+  --ux-grad:linear-gradient(120deg,#7B61FF,#3D8BFF 55%,#1FB89A);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ux-page:#07080D;
+    --ux-surface:#13141C;
+    --ux-surface-2:#1A1B25;
+    --ux-surface-3:#252632;
+    --ux-ink:#F4F0E8;
+    --ux-ink-2:rgba(244,240,232,.68);
+    --ux-ink-3:rgba(244,240,232,.42);
+    --ux-line:rgba(255,255,255,.08);
+    --ux-line-2:rgba(255,255,255,.16);
+    --ux-accent:#B7A4FF;
+    --ux-accent-2:#7DB4FF;
+    --ux-accent-soft:rgba(183,164,255,.15);
+    --ux-accent-ink:#0B0C12;
+    --ux-mint:#7EE8C0;
+    --ux-warn:#FFB26B;
+    --ux-danger:#FF7D8C;
+    --ux-glass:rgba(255,255,255,.07);
+    --ux-glass-line:rgba(255,255,255,.18);
+    --ux-shadow:rgba(0,0,0,.45);
+    --ux-shadow-strong:rgba(0,0,0,.72);
+    --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#07080D;
+  --ux-surface:#13141C;
+  --ux-surface-2:#1A1B25;
+  --ux-surface-3:#252632;
+  --ux-ink:#F4F0E8;
+  --ux-ink-2:rgba(244,240,232,.68);
+  --ux-ink-3:rgba(244,240,232,.42);
+  --ux-line:rgba(255,255,255,.08);
+  --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#B7A4FF;
+  --ux-accent-2:#7DB4FF;
+  --ux-accent-soft:rgba(183,164,255,.15);
+  --ux-accent-ink:#0B0C12;
+  --ux-mint:#7EE8C0;
+  --ux-warn:#FFB26B;
+  --ux-danger:#FF7D8C;
+  --ux-glass:rgba(255,255,255,.07);
+  --ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);
+  --ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+}
+
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .ux,.ux *,.ux *::before,.ux *::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
+</style>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ux-page);font-family:ui-sans-serif,system-ui,sans-serif}
+/* body 必须是普通块级：一旦用 grid 居中，#fit 会被撑到 max-content，缩放因子就失效 */
+#fit{display:grid;place-items:center;padding:14px;width:100%;box-sizing:border-box}
+/* 只有在浏览器里单独打开时才做整屏垂直居中；被 iframe 嵌入时不做，避免高度自指 */
+body.standalone #fit{min-height:100vh;align-content:center}
+#fit>*{transform-origin:top center}
+</style></head>
+<body><div id="fit" data-w="340" data-h="300" data-fluid="0">
+<!-- Lucian UX/UI Prompt #420 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#420 -->
+<!--
+Element: Feature tiles
+ID: 420 · Category: Sections & Content · Tags: features, tiles, icons, micro-animation, hover, spring
+What it does: Four feature tiles with an icon, a name and one line each. Hover or focus a tile and it lifts slightly while its icon plays its own little motion: two cursors meet, a sparkle spins, a bolt zaps and a lock clicks open and shut.
+How to use it: Move the pointer across the tiles to see each icon move
+Footprint: fixed size, square
+Needs: tokens.css (the --ux-* theme tokens and the .ux base). Map the tokens to the project's theme variables.
+Live demo: https://lucianlabs.dev/uxui-prompt/#420
+-->
+<style>
+.u420{position:relative;width:340px;height:300px;display:grid;place-items:center;color:var(--ux-ink)}
+.u420-gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:304px;margin:0;padding:0;list-style:none}
+.u420-t{display:flex;flex-direction:column;height:122px;padding:14px;border-radius:18px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 1px 2px var(--ux-shadow);color:var(--ux-ink);text-decoration:none;transition:transform .5s cubic-bezier(.3,1.5,.5,1),box-shadow .35s var(--ux-ease)}
+.u420-t:hover,.u420-t:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 1px var(--ux-line-2),0 18px 32px -18px var(--ux-shadow-strong)}
+.u420-t:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+.u420-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--c1);color:var(--c2)}
+.u420-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.u420-ic svg *{transform-box:fill-box;transform-origin:center}
+.u420-t b{margin-top:auto;font-size:13.5px;font-weight:750;letter-spacing:-.02em}
+.u420-t small{margin-top:3px;font-size:11.5px;color:var(--ux-ink-3)}
+.u420-c1{--c1:#EEEBFF;--c2:#6A57F2;--c1:light-dark(#EEEBFF,rgba(139,123,255,.16));--c2:light-dark(#6A57F2,#B7A4FF)}
+.u420-c2{--c1:#FFF1DE;--c2:#D6731E;--c1:light-dark(#FFF1DE,rgba(255,170,80,.15));--c2:light-dark(#D6731E,#FFB26B)}
+.u420-c3{--c1:#E3F1FF;--c2:#2F7FD8;--c1:light-dark(#E3F1FF,rgba(61,139,255,.16));--c2:light-dark(#2F7FD8,#7DB4FF)}
+.u420-c4{--c1:#DFF7EE;--c2:#119C72;--c1:light-dark(#DFF7EE,rgba(126,232,192,.14));--c2:light-dark(#119C72,#7EE8C0)}
+
+.u420-t .ca,.u420-t .cb{transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.u420-t:hover .ca,.u420-t:focus-visible .ca{transform:translate(3px,3px)}
+.u420-t:hover .cb,.u420-t:focus-visible .cb{transform:translate(-3px,-3px)}
+
+.u420-t .sa{transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.u420-t:hover .sa,.u420-t:focus-visible .sa{transform:rotate(90deg) scale(1.12)}
+.u420-t .sb{opacity:.5;transition:transform .5s cubic-bezier(.3,1.8,.5,1),opacity .3s}
+.u420-t:hover .sb,.u420-t:focus-visible .sb{transform:scale(1.6);opacity:1}
+
+.u420-t:hover .za,.u420-t:focus-visible .za{animation:u420-zap .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes u420-zap{0%{transform:none}30%{transform:translateY(-2px) scale(1.15) rotate(-6deg)}60%{transform:translateY(1px) scale(.96)}100%{transform:none}}
+.u420-t .zs{opacity:0;stroke-dasharray:4;stroke-dashoffset:4}
+.u420-t:hover .zs,.u420-t:focus-visible .zs{animation:u420-sp .6s var(--ux-ease) .1s both}
+@keyframes u420-sp{0%{opacity:0;stroke-dashoffset:4}40%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:-4}}
+
+.u420-t:hover .la,.u420-t:focus-visible .la{animation:u420-lock .8s cubic-bezier(.3,1.6,.5,1)}
+@keyframes u420-lock{0%{transform:none}35%{transform:translateY(-3px)}100%{transform:none}}
+.u420-t:hover .lb,.u420-t:focus-visible .lb{animation:u420-key .8s var(--ux-ease)}
+@keyframes u420-key{0%,100%{transform:none}50%{transform:scaleY(.4)}}
+@media (prefers-reduced-motion:reduce){.u420-t,.u420-t *{animation:none!important;transition:none!important}}
+</style>
+<div class="ux u420"><ul class="u420-gr">
+  <li><a class="u420-t" href="#"><span class="u420-ic u420-c1" aria-hidden="true"><svg viewBox="0 0 22 22"><g class="ca"><path d="M3.5 3.5 8 13.5l1.4-4.1 4.1-1.4z"/></g><g class="cb"><path d="M18.5 18.5 14 8.5l-1.4 4.1-4.1 1.4z" opacity=".55"/></g></svg></span><b>Live collaboration</b><small>Edit together, at once</small></a></li>
+  <li><a class="u420-t" href="#"><span class="u420-ic u420-c2" aria-hidden="true"><svg viewBox="0 0 22 22"><path class="sa" d="M10 3c.5 4 2.5 6 6.5 6.5-4 .5-6 2.5-6.5 6.5-.5-4-2.5-6-6.5-6.5C7.5 9 9.5 7 10 3z"/><circle class="sb" cx="17" cy="16.5" r="1.3" fill="currentColor" stroke="none"/></svg></span><b>AI summaries</b><small>Meetings in three lines</small></a></li>
+  <li><a class="u420-t" href="#"><span class="u420-ic u420-c3" aria-hidden="true"><svg viewBox="0 0 22 22"><path class="za" d="M12.5 2.5 5.5 12h5l-1 7.5L16.5 10h-5z"/><path class="zs" d="M18 4.5l1.5-1.5M19 8h2M3 16.5 1.5 18"/></svg></span><b>Automations</b><small>Rules do the busywork</small></a></li>
+  <li><a class="u420-t" href="#"><span class="u420-ic u420-c4" aria-hidden="true"><svg viewBox="0 0 22 22"><rect x="4.5" y="9.5" width="13" height="9" rx="2.4"/><path class="la" d="M7.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5"/><path class="lb" d="M11 13v2"/></svg></span><b>Security</b><small>SSO and encryption</small></a></li>
+</ul></div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  root.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
+})();
+</script>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search)
+  var t = q.get('t')
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t
+  // 单独打开时整屏居中，嵌入时保持内容高度
+  if (window.top === window.self) document.body.classList.add('standalone')
+  var fit = document.getElementById('fit')
+  var natW = +fit.dataset.w, fluid = fit.dataset.fluid === '1'
+  // 元素本体是 .ux 根节点（前面还有注释与 <style>，不能用 firstElementChild）
+  var el = fit.querySelector('.ux') || fit.lastElementChild
+  var canZoom = !!(window.CSS && CSS.supports && CSS.supports('zoom', '0.5'))
+  function resize(){
+    var avail = fit.clientWidth - 28
+    var s = fluid ? 1 : Math.min(1, avail / natW)
+    if (el && !fluid) {
+      if (canZoom) {
+        // zoom 会参与布局，缩放后宽度即真实占位，不会溢出
+        el.style.transform = ''
+        el.style.zoom = s < 1 ? s : ''
+        fit.style.height = ''
+      } else {
+        el.style.zoom = ''
+        el.style.transform = s < 1 ? 'scale(' + s + ')' : ''
+        if (fit.style.height) fit.style.height = ''
+        var h = el.getBoundingClientRect().height
+        fit.style.height = Math.ceil(h + 28) + 'px'
+      }
+    } else if (fit.style.height) {
+      fit.style.height = ''
+    }
+    report()
+  }
+  var raf = 0
+  function report(){
+    cancelAnimationFrame(raf)
+    raf = requestAnimationFrame(function(){
+      // 量 #fit 自身而不是 body：body 有 min-height:100vh，量它会与 iframe 高度自指
+      var h = Math.ceil(fit.getBoundingClientRect().height)
+      try { parent.postMessage({ lucian: true, id: '420', h: h }, '*') } catch(e) {}
+    })
+  }
+  resize()
+  addEventListener('resize', resize)
+  try { new ResizeObserver(report).observe(document.body) } catch(e) {}
+  addEventListener('message', function(e){
+    var d = e.data
+    if (d && d.type === 'theme' && (d.theme === 'dark' || d.theme === 'light')) {
+      document.documentElement.dataset.theme = d.theme
+      requestAnimationFrame(function(){ resize() })
+    }
+  })
+})();
+</script></body></html>

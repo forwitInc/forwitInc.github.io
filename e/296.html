@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#296 Scrubbable contact index</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236A57F2'/%3E%3C/svg%3E">
+<style>/* Lucian UX/UI Prompt theme tokens · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/
+   Every element reads its colors from these --ux-* tokens and uses the .ux base rules below. */
+:root{
+  color-scheme:light;
+  --ux-page:#F4F2EE;
+  --ux-surface:#FFFFFF;
+  --ux-surface-2:#F5F3EF;
+  --ux-surface-3:#EAE7E1;
+  --ux-ink:#16151B;
+  --ux-ink-2:#57535F;
+  --ux-ink-3:#8E8A97;
+  --ux-line:rgba(22,21,27,.09);
+  --ux-line-2:rgba(22,21,27,.17);
+  --ux-accent:#6A57F2;
+  --ux-accent-2:#2F8FE0;
+  --ux-accent-soft:rgba(106,87,242,.12);
+  --ux-accent-ink:#FFFFFF;
+  --ux-mint:#119C72;
+  --ux-warn:#D6731E;
+  --ux-danger:#D93A55;
+  --ux-glass:rgba(255,255,255,.58);
+  --ux-glass-line:rgba(255,255,255,.85);
+  --ux-shadow:rgba(40,30,80,.14);
+  --ux-shadow-strong:rgba(40,30,80,.3);
+  --ux-grad:linear-gradient(120deg,#7B61FF,#3D8BFF 55%,#1FB89A);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ux-page:#07080D;
+    --ux-surface:#13141C;
+    --ux-surface-2:#1A1B25;
+    --ux-surface-3:#252632;
+    --ux-ink:#F4F0E8;
+    --ux-ink-2:rgba(244,240,232,.68);
+    --ux-ink-3:rgba(244,240,232,.42);
+    --ux-line:rgba(255,255,255,.08);
+    --ux-line-2:rgba(255,255,255,.16);
+    --ux-accent:#B7A4FF;
+    --ux-accent-2:#7DB4FF;
+    --ux-accent-soft:rgba(183,164,255,.15);
+    --ux-accent-ink:#0B0C12;
+    --ux-mint:#7EE8C0;
+    --ux-warn:#FFB26B;
+    --ux-danger:#FF7D8C;
+    --ux-glass:rgba(255,255,255,.07);
+    --ux-glass-line:rgba(255,255,255,.18);
+    --ux-shadow:rgba(0,0,0,.45);
+    --ux-shadow-strong:rgba(0,0,0,.72);
+    --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#07080D;
+  --ux-surface:#13141C;
+  --ux-surface-2:#1A1B25;
+  --ux-surface-3:#252632;
+  --ux-ink:#F4F0E8;
+  --ux-ink-2:rgba(244,240,232,.68);
+  --ux-ink-3:rgba(244,240,232,.42);
+  --ux-line:rgba(255,255,255,.08);
+  --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#B7A4FF;
+  --ux-accent-2:#7DB4FF;
+  --ux-accent-soft:rgba(183,164,255,.15);
+  --ux-accent-ink:#0B0C12;
+  --ux-mint:#7EE8C0;
+  --ux-warn:#FFB26B;
+  --ux-danger:#FF7D8C;
+  --ux-glass:rgba(255,255,255,.07);
+  --ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);
+  --ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+}
+
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .ux,.ux *,.ux *::before,.ux *::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
+</style>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ux-page);font-family:ui-sans-serif,system-ui,sans-serif}
+/* body 必须是普通块级：一旦用 grid 居中，#fit 会被撑到 max-content，缩放因子就失效 */
+#fit{display:grid;place-items:center;padding:14px;width:100%;box-sizing:border-box}
+/* 只有在浏览器里单独打开时才做整屏垂直居中；被 iframe 嵌入时不做，避免高度自指 */
+body.standalone #fit{min-height:100vh;align-content:center}
+#fit>*{transform-origin:top center}
+</style></head>
+<body><div id="fit" data-w="300" data-h="480" data-fluid="0">
+<!-- Lucian UX/UI Prompt #296 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#296 -->
+<!--
+Element: Scrubbable contact index
+ID: 296 · Category: Navigation · Tags: index, scrubber, contacts, list, magnify
+What it does: Scrub up and down the letter index at the right of a contact list and a large letter bubble follows to the left of your fingertip as the list jumps straight to that letter group. Index letters near the fingertip bow out to the left and grow so you can see exactly where you are, and when you let go the bubble fades while the group header stays pinned at the top.
+How to use it: Drag up and down the index bar on the right. Hovering works too
+Footprint: fixed size, tall
+Needs: tokens.css (the --ux-* theme tokens and the .ux base). Map the tokens to the project's theme variables.
+Live demo: https://lucianlabs.dev/uxui-prompt/#296
+-->
+<style>
+.u296{position:relative;width:300px;height:480px;border-radius:32px;overflow:hidden;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong);color:#1F2330;color:light-dark(#1F2330,#ECEEF5)}
+.u296-hd{position:absolute;left:0;right:0;top:0;height:56px;padding:22px 20px 0;font-size:20px;font-weight:850;letter-spacing:-.02em;background:var(--ux-surface);z-index:3}
+.u296-vp{position:absolute;left:0;right:30px;top:56px;bottom:0;overflow:hidden}
+.u296-ls{position:absolute;left:0;right:0;top:0;transition:transform .28s cubic-bezier(.3,.9,.3,1)}
+.u296-ls.is-fast{transition:transform .12s ease-out}
+.u296-gh{height:26px;padding:6px 20px 0;font-size:11px;font-weight:850;color:#5C7CFA;color:light-dark(#5C7CFA,#93A8FF);background:#F4F6FB;background:light-dark(#F4F6FB,#1B1E2C)}
+.u296-p{height:46px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid #F1F3F5;border-bottom:1px solid light-dark(#F1F3F5,rgba(255,255,255,.06));font-size:14px;font-weight:650}
+.u296-p i{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:#fff}
+.u296-pin{position:absolute;left:0;right:30px;top:56px;height:26px;padding:6px 20px 0;font-size:11px;font-weight:850;color:#5C7CFA;color:light-dark(#5C7CFA,#93A8FF);background:rgba(244,246,251,.96);background:light-dark(rgba(244,246,251,.96),rgba(27,30,44,.96));z-index:2;box-shadow:0 4px 8px -6px rgba(31,35,48,.3);box-shadow:0 4px 8px -6px light-dark(rgba(31,35,48,.3),rgba(0,0,0,.7))}
+.u296-ix{position:absolute;right:4px;top:64px;bottom:14px;width:26px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;touch-action:none;cursor:ns-resize;z-index:4}
+.u296-k{display:block;width:22px;height:22px;padding:0;border:0;background:none;font:inherit;font-size:10.5px;font-weight:800;color:#5C7CFA;color:light-dark(#5C7CFA,#93A8FF);line-height:22px;text-align:center;transform:translateX(var(--dx,0)) scale(var(--sc,1));cursor:inherit;border-radius:50%}
+.u296-k.is-on{background:#5C7CFA;color:#fff}
+.u296-k:focus-visible{outline:2px solid #1F2330;outline:2px solid light-dark(#1F2330,#ECEEF5)}
+.u296-bub{position:absolute;right:66px;top:0;width:62px;height:62px;margin-top:-31px;border-radius:50% 50% 8px 50%;transform:rotate(-45deg) scale(.4);background:#5C7CFA;color:#fff;display:grid;place-items:center;opacity:0;transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1);pointer-events:none;z-index:5;box-shadow:0 10px 24px -8px rgba(92,124,250,.6)}
+.u296-bub b{transform:rotate(45deg);font-size:28px;font-weight:900}
+.u296-bub.is-on{opacity:1;transform:rotate(-45deg) scale(1)}
+@media (prefers-reduced-motion: reduce){.u296-ls{transition:none}}
+</style>
+<div class="ux u296">
+  <div class="u296-hd">Contacts</div>
+  <div class="u296-vp"><div class="u296-ls"></div></div>
+  <div class="u296-pin" aria-hidden="true"></div>
+  <div class="u296-ix" role="group" aria-label="Index"></div>
+  <div class="u296-bub" aria-hidden="true"><b></b></div>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var ls = root.querySelector('.u296-ls'), ix = root.querySelector('.u296-ix'), bub = root.querySelector('.u296-bub'), pin = root.querySelector('.u296-pin');
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var IX = ['A', 'B', 'C', 'D', 'E', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'S'];
+  var PEOPLE = [['Aaron Kim', 'Ada Park', 'Alex Han', 'Amy Lee'], ['Ben Cho', 'Bora Yun'], ['Chloe Do', 'Chris Seo'], ['Dami Ryu', 'Daniel Ra'], ['Eli Moon', 'Emma Min', 'Evan Ma'], ['Grace Park', 'Gwen Bae', 'Gyu Baek'], ['Hana Seo', 'Harin Song', 'Hugo Shin'], ['Jay Oh', 'Jia Yun', 'Jin Lee', 'June Lim'], ['Kai Jang', 'Kate Jung', 'Kevin Jo'], ['Lena Cha', 'Leo Choi'], ['Mia Koo', 'Milo Kang'], ['Nate Tae', 'Nora Tak'], ['Paul Pyo', 'Penny Pyeon'], ['Sam Han', 'Sofia Hong', 'Sora Heo']];
+  var COL = ['#FF8787', '#FFA94D', '#FFD43B', '#69DB7C', '#38D9A9', '#4DABF7', '#748FFC', '#B197FC', '#F783AC'];
+  var TOPS = [], y = 0, ci = 0;
+  PEOPLE.forEach(function (g, i) {
+    var h = document.createElement('div'); h.className = 'u296-gh'; h.textContent = IX[i]; ls.appendChild(h); TOPS.push(y); y += 26;
+    g.forEach(function (n) { var p = document.createElement('div'); p.className = 'u296-p'; p.innerHTML = '<i style="background:' + COL[ci++ % COL.length] + '">' + n.charAt(0) + '</i>' + n; ls.appendChild(p); y += 46; });
+  });
+  var MAXY = Math.max(0, y - 424), K = IX.map(function (l, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'u296-k'; b.textContent = l; b.setAttribute('aria-label', l + ' group, jump');
+    b.addEventListener('click', function () { go(i, false); });
+    ix.appendChild(b); return b;
+  });
+  var cur = -1;
+  function go(i, fast) {
+    i = Math.max(0, Math.min(IX.length - 1, i));
+    if (i === cur) return;
+    cur = i;
+    ls.classList.toggle('is-fast', !!fast);
+    ls.style.transform = 'translateY(' + (-Math.min(MAXY, TOPS[i])) + 'px)';
+    K.forEach(function (b, j) { b.classList.toggle('is-on', j === i); });
+    pin.textContent = IX[i];
+    bub.querySelector('b').textContent = IX[i];
+  }
+  function scrub(e, on) {
+    var r = ix.getBoundingClientRect(), k = ix.offsetHeight / (r.height || 1), yy = (e.clientY - r.top) * k, h = ix.offsetHeight;
+    var f = Math.max(0, Math.min(0.9999, yy / h)), i = Math.floor(f * IX.length);
+    go(i, true);
+    var rb = root.getBoundingClientRect(), kk = root.offsetWidth / (rb.width || 1);
+    bub.style.top = ((e.clientY - rb.top) * kk).toFixed(1) + 'px'; bub.classList.toggle('is-on', on);
+    K.forEach(function (b, j) {
+      var cy = (j + 0.5) / IX.length * h, d = Math.abs(cy - yy), w = on ? Math.max(0, 1 - d / 70) : 0, s = Math.sin(w * Math.PI / 2);
+      b.style.setProperty('--dx', (-s * 26).toFixed(1) + 'px'); b.style.setProperty('--sc', (1 + s * 0.6).toFixed(2));
+    });
+  }
+  function rest() { bub.classList.remove('is-on'); K.forEach(function (b) { b.style.setProperty('--dx', '0px'); b.style.setProperty('--sc', 1); }); }
+  var down = false;
+  ix.addEventListener('pointerdown', function (e) { down = true; try { ix.setPointerCapture(e.pointerId); } catch (_) {} scrub(e, true); });
+  ix.addEventListener('pointermove', function (e) { scrub(e, true); });
+  function up() { down = false; rest(); }
+  ix.addEventListener('pointerup', up); ix.addEventListener('pointercancel', up);
+  ix.addEventListener('pointerleave', function () { if (!down) rest(); });
+  if (rm) K.forEach(function (b) { b.style.transition = 'none'; });
+  go(0, false);
+})();
+</script>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search)
+  var t = q.get('t')
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t
+  // 单独打开时整屏居中，嵌入时保持内容高度
+  if (window.top === window.self) document.body.classList.add('standalone')
+  var fit = document.getElementById('fit')
+  var natW = +fit.dataset.w, fluid = fit.dataset.fluid === '1'
+  // 元素本体是 .ux 根节点（前面还有注释与 <style>，不能用 firstElementChild）
+  var el = fit.querySelector('.ux') || fit.lastElementChild
+  var canZoom = !!(window.CSS && CSS.supports && CSS.supports('zoom', '0.5'))
+  function resize(){
+    var avail = fit.clientWidth - 28
+    var s = fluid ? 1 : Math.min(1, avail / natW)
+    if (el && !fluid) {
+      if (canZoom) {
+        // zoom 会参与布局，缩放后宽度即真实占位，不会溢出
+        el.style.transform = ''
+        el.style.zoom = s < 1 ? s : ''
+        fit.style.height = ''
+      } else {
+        el.style.zoom = ''
+        el.style.transform = s < 1 ? 'scale(' + s + ')' : ''
+        if (fit.style.height) fit.style.height = ''
+        var h = el.getBoundingClientRect().height
+        fit.style.height = Math.ceil(h + 28) + 'px'
+      }
+    } else if (fit.style.height) {
+      fit.style.height = ''
+    }
+    report()
+  }
+  var raf = 0
+  function report(){
+    cancelAnimationFrame(raf)
+    raf = requestAnimationFrame(function(){
+      // 量 #fit 自身而不是 body：body 有 min-height:100vh，量它会与 iframe 高度自指
+      var h = Math.ceil(fit.getBoundingClientRect().height)
+      try { parent.postMessage({ lucian: true, id: '296', h: h }, '*') } catch(e) {}
+    })
+  }
+  resize()
+  addEventListener('resize', resize)
+  try { new ResizeObserver(report).observe(document.body) } catch(e) {}
+  addEventListener('message', function(e){
+    var d = e.data
+    if (d && d.type === 'theme' && (d.theme === 'dark' || d.theme === 'light')) {
+      document.documentElement.dataset.theme = d.theme
+      requestAnimationFrame(function(){ resize() })
+    }
+  })
+})();
+</script></body></html>
